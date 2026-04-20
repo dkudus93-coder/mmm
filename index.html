@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lulumi — Салон коррекции фигуры</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F7F3EE;
+    --sand: #E8DDD0;
+    --taupe: #C4AA92;
+    --bronze: #9A7A5A;
+    --dark: #2A1F14;
+    --text: #3D2E1E;
+    --muted: #8A7060;
+    --accent: #B89070;
+    --white: #FDFAF7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(247, 243, 238, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196, 170, 146, 0.2);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300;
+    letter-spacing: 0.12em; color: var(--dark);
+    text-decoration: none;
+  }
+  .logo span { font-style: italic; color: var(--bronze); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem; font-weight: 300; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--bronze); }
+
+  .nav-cta {
+    font-size: 0.72rem; font-weight: 400; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--white);
+    background: var(--bronze); border: none;
+    padding: 0.7rem 1.8rem; cursor: pointer;
+    transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--bronze); margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-tag::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--bronze);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5vw, 5rem);
+    font-weight: 300; line-height: 1.12;
+    color: var(--dark); margin-bottom: 2rem;
+  }
+  .hero-title em { font-style: italic; color: var(--bronze); }
+
+  .hero-desc {
+    font-size: 0.9rem; font-weight: 300; line-height: 1.9;
+    color: var(--muted); max-width: 420px; margin-bottom: 3rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; align-items: center; }
+
+  .btn-primary {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--white); background: var(--dark);
+    padding: 1rem 2.5rem; border: none; cursor: pointer;
+    transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--bronze); }
+
+  .btn-secondary {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--bronze); background: transparent;
+    padding: 1rem 2.5rem; border: 1px solid var(--taupe); cursor: pointer;
+    transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--bronze); color: var(--dark); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--sand);
+  }
+
+  .hero-image-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(154, 122, 90, 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(196, 170, 146, 0.2) 0%, transparent 50%);
+  }
+
+  .hero-decor {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-circle {
+    width: 380px; height: 500px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: linear-gradient(160deg, var(--taupe) 0%, var(--bronze) 100%);
+    opacity: 0.18;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-oval {
+    width: 260px; height: 380px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    border: 1px solid rgba(154, 122, 90, 0.4);
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-text-art {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10rem; font-weight: 300; font-style: italic;
+    color: rgba(154, 122, 90, 0.12);
+    position: absolute;
+    bottom: -1rem; right: -2rem;
+    line-height: 1; white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .hero-stat {
+    position: absolute; bottom: 3rem; left: 3rem;
+    background: var(--white);
+    padding: 1.2rem 1.8rem;
+    border-left: 3px solid var(--bronze);
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--dark);
+  }
+  .hero-stat-label {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.2rem;
+  }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--dark); padding: 0.9rem 0; overflow: hidden;
+  }
+  .marquee-inner {
+    display: flex; gap: 3rem; animation: marquee 25s linear infinite; width: max-content;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-item {
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--taupe); white-space: nowrap;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--bronze); }
+
+  /* ABOUT */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    padding: 7rem 4rem;
+    max-width: 1400px; margin: 0 auto;
+  }
+
+  .about-left { padding-right: 5rem; }
+
+  .section-tag {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--bronze); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-tag::before {
+    content: ''; display: block; width: 30px; height: 1px; background: var(--bronze);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+    font-weight: 300; line-height: 1.2; color: var(--dark);
+    margin-bottom: 2rem;
+  }
+  .section-title em { font-style: italic; color: var(--bronze); }
+
+  .about-text {
+    font-size: 0.9rem; font-weight: 300; line-height: 2;
+    color: var(--muted); margin-bottom: 1.5rem;
+  }
+
+  .about-right {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    align-content: start;
+  }
+
+  .about-card {
+    background: var(--white); padding: 2rem;
+    border: 1px solid rgba(196, 170, 146, 0.25);
+  }
+  .about-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--bronze);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .about-card-label {
+    font-size: 0.75rem; font-weight: 300; line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* SERVICES */
+  .services { padding: 5rem 4rem; background: var(--white); }
+  .services-header {
+    text-align: center; max-width: 600px; margin: 0 auto 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(196, 170, 146, 0.2);
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--white); padding: 3rem 2.5rem;
+    transition: background 0.3s;
+    position: relative; overflow: hidden; cursor: default;
+  }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--bronze);
+    transition: width 0.4s;
+  }
+  .service-card:hover { background: var(--cream); }
+  .service-card:hover::after { width: 100%; }
+
+  .service-icon {
+    width: 48px; height: 48px; margin-bottom: 1.8rem;
+    opacity: 0.6;
+  }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 300; color: var(--taupe);
+    margin-bottom: 1rem;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--dark);
+    margin-bottom: 1rem; line-height: 1.3;
+  }
+
+  .service-desc {
+    font-size: 0.82rem; font-weight: 300; line-height: 1.9;
+    color: var(--muted); margin-bottom: 1.5rem;
+  }
+
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--bronze); font-weight: 300;
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 7rem 4rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; margin-top: 4rem; position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute; top: 28px; left: 10%; right: 10%;
+    height: 1px; background: linear-gradient(to right, transparent, var(--taupe), transparent);
+  }
+
+  .step { text-align: center; padding: 1rem; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 1px solid var(--taupe);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--bronze); font-weight: 300;
+    background: var(--cream);
+    position: relative; z-index: 1;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 400; color: var(--dark);
+    margin-bottom: 0.8rem;
+  }
+  .step-text {
+    font-size: 0.8rem; font-weight: 300; line-height: 1.8;
+    color: var(--muted);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    background: var(--dark); padding: 7rem 4rem;
+    overflow: hidden;
+  }
+
+  .testimonials .section-tag { color: var(--taupe); }
+  .testimonials .section-tag::before { background: var(--taupe); }
+  .testimonials .section-title { color: var(--sand); }
+  .testimonials .section-title em { color: var(--taupe); }
+
+  .testimonials-header { text-align: center; margin-bottom: 4rem; }
+
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+  }
+
+  .testimonial {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(196, 170, 146, 0.15);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; color: rgba(196, 170, 146, 0.3);
+    line-height: 0.5; margin-bottom: 1.5rem; display: block;
+  }
+
+  .testimonial-text {
+    font-size: 0.88rem; font-weight: 300; line-height: 2;
+    color: rgba(232, 221, 208, 0.75); margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .testimonial-name {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--taupe); font-weight: 400;
+  }
+
+  .testimonial-stars {
+    display: flex; gap: 4px; margin-bottom: 1rem;
+  }
+  .star { color: var(--bronze); font-size: 0.8rem; }
+
+  /* BOOKING */
+  .booking {
+    padding: 7rem 4rem;
+    background: var(--sand);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; max-width: 1400px; margin: 0 auto;
+  }
+
+  .booking-form { background: var(--white); padding: 3rem; }
+  .booking-form h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; color: var(--dark);
+    margin-bottom: 2rem;
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 0.8rem 1rem;
+    font-family: 'Jost', sans-serif; font-size: 0.88rem; font-weight: 300;
+    color: var(--text); background: var(--cream);
+    border: 1px solid rgba(196, 170, 146, 0.3); outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--bronze); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-group select { appearance: none; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    width: 100%; padding: 1.1rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--white); background: var(--dark); border: none; cursor: pointer;
+    margin-top: 1rem; transition: background 0.3s;
+  }
+  .btn-submit:hover { background: var(--bronze); }
+
+  .booking-info { padding-top: 2rem; }
+  .booking-info-tag { color: var(--bronze); }
+  .booking-info-tag::before { background: var(--bronze); }
+
+  .contact-items { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.8rem; }
+  .contact-item {}
+  .contact-item-label {
+    font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.3rem;
+  }
+  .contact-item-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 300; color: var(--dark);
+  }
+
+  .hours-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .hour-item {
+    font-size: 0.8rem; font-weight: 300; color: var(--muted);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); padding: 3rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; color: var(--sand);
+    text-decoration: none;
+  }
+  .footer-logo span { font-style: italic; color: var(--taupe); }
+
+  .footer-copy {
+    font-size: 0.7rem; font-weight: 300; letter-spacing: 0.1em;
+    color: rgba(196, 170, 146, 0.5);
+  }
+
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(196, 170, 146, 0.6); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--taupe); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag { animation: fadeUp 0.8s ease forwards; }
+  .hero-title { animation: fadeUp 0.9s 0.1s ease both; }
+  .hero-desc { animation: fadeUp 0.9s 0.2s ease both; }
+  .hero-btns { animation: fadeUp 0.9s 0.3s ease both; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { min-height: 50vw; }
+    .hero-left { padding: 4rem 2rem; }
+    .about { grid-template-columns: 1fr; padding: 4rem 2rem; }
+    .about-left { padding-right: 0; margin-bottom: 3rem; }
+    .services { padding: 4rem 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process { padding: 4rem 2rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .testimonials { padding: 4rem 2rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .booking { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    footer { padding: 2rem; flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Lu<span>lumi</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#process">Как мы работаем</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Салон коррекции фигуры · Алматы</div>
+    <h1 class="hero-title">
+      Ваше тело —<br>
+      <em>ваше</em> произведение<br>
+      искусства
+    </h1>
+    <p class="hero-desc">
+      Lulumi — это пространство, где профессиональный уход встречается с индивидуальным подходом. Мы помогаем обрести желаемые формы с помощью передовых методик коррекции фигуры.
+    </p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Наши услуги</a>
+      <a href="#booking" class="btn-secondary">Записаться</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-bg"></div>
+    <div class="hero-decor">
+      <div class="hero-circle"></div>
+      <div class="hero-oval"></div>
+    </div>
+    <div class="hero-text-art">L</div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">2000+</div>
+      <div class="hero-stat-label">Довольных клиентов</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <div class="marquee-item">Аппаратная косметология <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Лимфодренажный массаж <span class="marquee-dot"></span></div>
+    <div class="marquee-item">LPG-массаж <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Кавитация <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Обёртывания <span class="marquee-dot"></span></div>
+    <div class="marquee-item">RF-лифтинг <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Миостимуляция <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Прессотерапия <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Аппаратная косметология <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Лимфодренажный массаж <span class="marquee-dot"></span></div>
+    <div class="marquee-item">LPG-массаж <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Кавитация <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Обёртывания <span class="marquee-dot"></span></div>
+    <div class="marquee-item">RF-лифтинг <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Миостимуляция <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Прессотерапия <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <div class="section-tag">О салоне</div>
+    <h2 class="section-title">Красота через <em>заботу</em> и мастерство</h2>
+    <p class="about-text">
+      Lulumi — это место, где каждая процедура разработана под вас. Мы соединяем европейские методики с современным оборудованием, чтобы результат превзошёл ваши ожидания.
+    </p>
+    <p class="about-text">
+      Наши специалисты прошли профессиональное обучение за рубежом и постоянно совершенствуют своё мастерство. Мы работаем только с сертифицированными косметологическими препаратами.
+    </p>
+    <a href="#booking" class="btn-primary" style="margin-top:1rem;">Первый визит</a>
+  </div>
+  <div class="about-right">
+    <div class="about-card">
+      <div class="about-card-num">8+</div>
+      <div class="about-card-label">лет опыта в индустрии красоты</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-num">15</div>
+      <div class="about-card-label">видов авторских процедур</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-num">98%</div>
+      <div class="about-card-label">клиентов возвращаются снова</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-num">3</div>
+      <div class="about-card-label">сертифицированных мастера</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="section-tag" style="justify-content:center;">Услуги</div>
+    <h2 class="section-title">Программы<br><em>коррекции</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">LPG-массаж</div>
+      <p class="service-desc">Аппаратный эндермологический массаж для борьбы с целлюлитом, уплотнения кожи и улучшения контуров тела. Видимый результат уже после первого курса.</p>
+      <div class="service-price">от 12 000 ₸</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Кавитация</div>
+      <p class="service-desc">Ультразвуковое разрушение жировых клеток без хирургического вмешательства. Безопасная альтернатива липосакции с долгосрочным эффектом.</p>
+      <div class="service-price">от 15 000 ₸</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">RF-лифтинг тела</div>
+      <p class="service-desc">Радиочастотный лифтинг для подтяжки и укрепления кожи. Стимулирует выработку коллагена, возвращает упругость и молодость.</p>
+      <div class="service-price">от 14 000 ₸</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Прессотерапия</div>
+      <p class="service-desc">Аппаратный лимфодренажный массаж с помощью давления воздуха. Снимает отёки, выводит токсины, улучшает кровообращение.</p>
+      <div class="service-price">от 9 000 ₸</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">Обёртывания</div>
+      <p class="service-desc">Горячие и холодные обёртывания с грязями, водорослями и шоколадом. Детоксикация, похудение и глубокое питание кожи.</p>
+      <div class="service-price">от 11 000 ₸</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Миостимуляция</div>
+      <p class="service-desc">Электрическая стимуляция мышц для их укрепления и формирования рельефа. Эффект полноценной тренировки без физических нагрузок.</p>
+      <div class="service-price">от 10 000 ₸</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div style="text-align:center; max-width:600px; margin:0 auto;">
+    <div class="section-tag" style="justify-content:center;">Как это работает</div>
+    <h2 class="section-title">Четыре шага<br>к <em>результату</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">I</div>
+      <div class="step-title">Консультация</div>
+      <p class="step-text">Бесплатная встреча со специалистом. Обсуждаем ваши цели, проводим замеры и составляем индивидуальный план.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">II</div>
+      <div class="step-title">Программа</div>
+      <p class="step-text">Разрабатываем персональный курс из сочетания процедур, оптимальных именно для вашего типа фигуры.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">III</div>
+      <div class="step-title">Процедуры</div>
+      <p class="step-text">Проводим сеансы в комфортной атмосфере. Регулярно отслеживаем промежуточные результаты и корректируем курс.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">IV</div>
+      <div class="step-title">Результат</div>
+      <p class="step-text">Фиксируем итоги: замеры, фотографии до/после. Даём рекомендации для поддержания результата дома.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="testimonials-header">
+    <div class="section-tag" style="justify-content:center;">Отзывы</div>
+    <h2 class="section-title">Что говорят<br>наши <em>клиентки</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <span class="testimonial-quote">"</span>
+      <div class="testimonial-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">Прошла курс кавитации и LPG — минус 8 сантиметров в талии за месяц. Кожа стала заметно более упругой. Очень довольна результатом и атмосферой в салоне.</p>
+      <div class="testimonial-name">Айгерим Б. — Алматы</div>
+    </div>
+    <div class="testimonial">
+      <span class="testimonial-quote">"</span>
+      <div class="testimonial-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">Lulumi — это настоящий оазис спокойствия. Мастера внимательные, всё объясняют. После прессотерапии забыла о постоянных отёках ног. Хожу уже полгода!</p>
+      <div class="testimonial-name">Дана М. — Алматы</div>
+    </div>
+    <div class="testimonial">
+      <span class="testimonial-quote">"</span>
+      <div class="testimonial-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">RF-лифтинг в сочетании с обёртываниями сделал кожу на животе заметно подтянутой после родов. Спасибо команде Lulumi за профессионализм и душевный подход!</p>
+      <div class="testimonial-name">Малика Т. — Алматы</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section style="background: var(--sand); padding: 7rem 4rem;" id="booking">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:5rem; max-width:1200px; margin:0 auto;">
+    <div>
+      <div class="section-tag">Запись</div>
+      <h2 class="section-title">Начните путь<br>к <em>изменениям</em></h2>
+      <p class="about-text" style="margin-bottom:2.5rem;">Первая консультация — бесплатно. Оставьте заявку и мы свяжемся с вами в течение часа для подтверждения записи.</p>
+
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-label">Телефон</div>
+          <div class="contact-item-value">+7 (727) 300-00-00</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">WhatsApp / Instagram</div>
+          <div class="contact-item-value">@lulumi.almaty</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Адрес</div>
+          <div class="contact-item-value" style="font-size:1rem; line-height:1.6;">ул. Достык 12, офис 3,<br>Алматы</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Режим работы</div>
+          <div class="hours-grid">
+            <div class="hour-item">Пн – Пт</div>
+            <div class="hour-item">09:00 – 21:00</div>
+            <div class="hour-item">Сб – Вс</div>
+            <div class="hour-item">10:00 – 19:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form">
+      <h3>Записаться на приём</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Имя</label>
+          <input type="text" placeholder="Ваше имя">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+7 (___) ___-__-__">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Услуга</label>
+        <select>
+          <option value="">Выберите услугу</option>
+          <option>LPG-массаж</option>
+          <option>Кавитация</option>
+          <option>RF-лифтинг тела</option>
+          <option>Прессотерапия</option>
+          <option>Обёртывания</option>
+          <option>Миостимуляция</option>
+          <option>Первичная консультация (бесплатно)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Дата</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Время</label>
+          <select>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>12:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            <option>17:00</option>
+            <option>18:00</option>
+            <option>19:00</option>
+            <option>20:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Пожелания</label>
+        <textarea placeholder="Расскажите о ваших целях..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="this.textContent='Заявка отправлена ✓'; this.style.background='var(--bronze)'; setTimeout(()=>{this.textContent='Записаться'; this.style.background='var(--dark)'},3000)">Записаться</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Lu<span>lumi</span></a>
+  <div class="footer-copy">© 2024 Lulumi · Салон коррекции фигуры · Алматы</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+    <a href="#">2ГИС</a>
+    <a href="#">Политика конфиденциальности</a>
+  </div>
+</footer>
+
+</body>
+</html>
